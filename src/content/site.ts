@@ -7,9 +7,9 @@ const ar = {
   fontClass: 'font-arabic',
   meta: {
     siteName: 'خطوة ستوديو',
-    title: 'خطوة ستوديو | تصميم مواقع احترافية في عُمان والخليج',
+    title: 'خطوة ستوديو | تصميم مواقع للشركات في عُمان',
     description:
-      'خطوة ستوديو نبني موقعك خطوة بخطوة. مواقع حديثة وسريعة بالعربية والإنجليزية للعيادات والشركات والأنشطة السياحية والمتاجر في عُمان والخليج.',
+      'نصمّم ونبني مواقع حديثة وسريعة بالعربية والإنجليزية للعيادات والشركات والأنشطة السياحية والمتاجر في عُمان والخليج.',
     ogLocale: 'ar_OM',
     ogImage: '/og-image-ar.png',
     ogImageAlt: 'خطوة ستوديو — نبني موقعك، خطوة بخطوة',
@@ -550,9 +550,9 @@ const en: typeof ar = {
   fontClass: 'font-sans',
   meta: {
     siteName: 'Khutwa Studio',
-    title: 'Khutwa Studio | Modern websites for growing businesses in Oman',
+    title: 'Khutwa Studio | Website design for businesses in Oman',
     description:
-      'Khutwa Studio builds modern, fast bilingual websites for small and medium businesses across Oman and the Gulf. We build your website, step by step.',
+      'We design and build modern, fast Arabic and English websites for clinics, businesses, tourism and hospitality, and shops in Oman and the Gulf.',
     ogLocale: 'en_US',
     ogImage: '/og-image-en.png',
     ogImageAlt: 'Khutwa Studio — We build your website, step by step.',
