@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-# TODO: replace with the real production domain.
-Sitemap: https://khutwa-studio.example/sitemap.xml
+Sitemap: https://khutwaa.vercel.app/sitemap.xml
