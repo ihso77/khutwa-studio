@@ -1,0 +1,23 @@
+{
+  "name": "Khutwa Studio | خطوة ستوديو",
+  "short_name": "Khutwa",
+  "description": "We build your website, step by step.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#D8C6EC",
+  "theme_color": "#1B1B5E",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="نموذج تصميم موقع لمخيم صحراوي">
+  <defs>
+    <linearGradient id="sky" x1="600" y1="44" x2="600" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071A33"/>
+      <stop offset="0.45" stop-color="#0B2545"/>
+      <stop offset="0.75" stop-color="#3A4750"/>
+      <stop offset="1" stop-color="#8A6A4B"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#F5EFE6" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#F5EFE6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#F59E0B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tent" x1="300" y1="390" x2="420" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5EFE6"/>
+      <stop offset="1" stop-color="#E4D5C0"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#FBF8F3"/>
+
+  <!-- Browser chrome -->
+  <rect width="1200" height="44" fill="#E9EFF3"/>
+  <circle cx="24" cy="22" r="4.5" fill="#F87171"/>
+  <circle cx="42" cy="22" r="4.5" fill="#FBBF24"/>
+  <circle cx="60" cy="22" r="4.5" fill="#34D399"/>
+  <rect x="420" y="12" width="360" height="20" rx="10" fill="#FFFFFF"/>
+  <text x="600" y="26" fill="#64748B" font-size="10" text-anchor="middle">demo / desert-camp</text>
+  <text x="1176" y="26" fill="#64748B" font-size="9" letter-spacing="1.4" text-anchor="end">DEMO · نموذج تجريبي</text>
+
+  <!-- Night sky hero -->
+  <rect y="44" width="1200" height="516" fill="url(#sky)"/>
+
+  <!-- Stars -->
+  <g fill="#F5EFE6">
+    <circle cx="96" cy="108" r="1.6" opacity="0.7"/>
+    <circle cx="158" cy="168" r="1.2" opacity="0.55"/>
+    <circle cx="238" cy="96" r="1.8" opacity="0.8"/>
+    <circle cx="318" cy="148" r="1.1" opacity="0.5"/>
+    <circle cx="388" cy="82" r="1.5" opacity="0.65"/>
+    <circle cx="462" cy="126" r="1" opacity="0.45"/>
+    <circle cx="540" cy="74" r="1.4" opacity="0.6"/>
+    <circle cx="612" cy="132" r="1.2" opacity="0.5"/>
+    <circle cx="684" cy="92" r="1.7" opacity="0.7"/>
+    <circle cx="752" cy="160" r="1.1" opacity="0.5"/>
+    <circle cx="828" cy="108" r="1.3" opacity="0.55"/>
+    <circle cx="904" cy="62" r="1.5" opacity="0.65"/>
+    <circle cx="1068" cy="86" r="1.6" opacity="0.7"/>
+    <circle cx="1128" cy="150" r="1.2" opacity="0.5"/>
+    <circle cx="1088" cy="222" r="1" opacity="0.4"/>
+    <circle cx="122" cy="250" r="1.2" opacity="0.45"/>
+    <circle cx="208" cy="320" r="1" opacity="0.35"/>
+    <circle cx="1012" cy="292" r="1" opacity="0.35"/>
+  </g>
+
+  <!-- Moon -->
+  <circle cx="978" cy="126" r="96" fill="url(#moonGlow)"/>
+  <circle cx="978" cy="126" r="36" fill="#F5EFE6" opacity="0.95"/>
+  <circle cx="994" cy="114" r="32" fill="#0A1E3A"/>
+
+  <!-- Header -->
+  <circle cx="1128" cy="90" r="22" fill="#F5EFE6" opacity="0.14" stroke="#F5EFE6" stroke-opacity="0.3"/>
+  <path d="M1114 99l14-16 14 16z" fill="#F5EFE6"/>
+  <path d="M1128 89v10" stroke="#0B2545" stroke-width="1.5"/>
+  <text x="1088" y="97" fill="#F5EFE6" font-size="20" font-weight="700" text-anchor="end">مخيم الصحراء</text>
+
+  <text x="760" y="95" fill="#E7D8C2" font-size="13" text-anchor="middle">الرئيسية</text>
+  <text x="670" y="95" fill="#E7D8C2" font-size="13" text-anchor="middle">التجربة</text>
+  <text x="574" y="95" fill="#E7D8C2" font-size="13" text-anchor="middle">الإقامة</text>
+
+  <rect x="64" y="68" width="150" height="44" rx="22" fill="none" stroke="#F5EFE6" stroke-opacity="0.55"/>
+  <text x="139" y="95" fill="#F5EFE6" font-size="13" font-weight="700" text-anchor="middle">استفسر الآن</text>
+
+  <!-- Hero copy -->
+  <text x="600" y="198" fill="#FCD34D" font-size="12" font-weight="700" letter-spacing="2.5" text-anchor="middle">تجربة صحراوية</text>
+  <text x="600" y="264" fill="#F5EFE6" font-size="52" font-weight="800" text-anchor="middle">ليلة في قلب الصحراء.</text>
+  <text x="600" y="304" fill="#E7D8C2" font-size="17" text-anchor="middle">تجربة هادئة تحت النجوم، بعيدًا عن ضجيج المدينة.</text>
+
+  <rect x="492" y="334" width="216" height="50" rx="25" fill="#F5EFE6"/>
+  <text x="600" y="365" fill="#0B2545" font-size="14" font-weight="700" text-anchor="middle">استفسر عن الإقامة</text>
+
+  <text x="600" y="418" fill="#B8A58C" font-size="10" letter-spacing="2" text-anchor="middle">DESERT CAMP · DEMO EXPERIENCE</text>
+
+  <!-- Dunes -->
+  <path d="M0 474C170 442 306 486 474 470c178-17 322 12 470-6 92-12 186-2 256 6v46H0z" fill="#C9A77A"/>
+  <path d="M0 500c196-28 338 20 512 6 204-17 382 10 554-2 48-4 92 0 134 4v52H0z" fill="#A87F53"/>
+  <path d="M0 528c142-18 254 10 394 4 156-7 292 18 452 6 132-10 246-4 354 4v18H0z" fill="#8A6544" opacity="0.85"/>
+
+  <!-- Camp tents -->
+  <ellipse cx="318" cy="492" rx="132" ry="36" fill="url(#fireGlow)"/>
+  <g>
+    <path d="M210 484l92-92 92 92z" fill="url(#tent)"/>
+    <path d="M302 392v92" stroke="#8A6544" stroke-width="3" opacity="0.55"/>
+    <path d="M258 484l44-58 44 58z" fill="#0B2545" opacity="0.62"/>
+    <path d="M210 484h184" stroke="#F5EFE6" stroke-width="3" opacity="0.5"/>
+    <circle cx="416" cy="482" r="6" fill="#F59E0B"/>
+    <circle cx="416" cy="482" r="14" fill="url(#fireGlow)"/>
+  </g>
+
+  <g opacity="0.78">
+    <path d="M812 496l62-64 62 64z" fill="url(#tent)"/>
+    <path d="M874 432v64" stroke="#8A6544" stroke-width="2.5" opacity="0.55"/>
+    <path d="M842 496l32-40 32 40z" fill="#0B2545" opacity="0.62"/>
+  </g>
+
+  <text x="600" y="540" fill="#E7D8C2" font-size="10.5" text-anchor="middle" opacity="0.75">نموذج تصميم — ليس مخيمًا حقيقيًا</text>
+
+  <!-- Experience cards -->
+  <rect y="560" width="1200" height="190" fill="#FBF8F3"/>
+  <text x="1140" y="600" fill="#0B2545" font-size="22" font-weight="700" text-anchor="end">تفاصيل التجربة</text>
+  <text x="1140" y="622" fill="#64748B" font-size="12" text-anchor="end">أمثلة على بطاقات المحتوى داخل النموذج</text>
+
+  <g>
+    <rect x="840" y="640" width="280" height="90" rx="18" fill="#FFFFFF" stroke="#E7DCCB"/>
+    <circle cx="1083" cy="672" r="16" fill="#FEF3C7"/>
+    <path d="M1083 661l3.2 6.8 7.3.9-5.4 5.2 1.4 7.3-6.5-3.7-6.5 3.7 1.4-7.3-5.4-5.2 7.3-.9z" fill="#B45309"/>
+    <text x="1120" y="690" fill="#0B2545" font-size="14.5" font-weight="700" text-anchor="end">جلسة النجوم</text>
+    <text x="1120" y="710" fill="#64748B" font-size="11" text-anchor="end">تحت سماء صافية.</text>
+  </g>
+
+  <g>
+    <rect x="460" y="640" width="280" height="90" rx="18" fill="#FFFFFF" stroke="#E7DCCB"/>
+    <circle cx="703" cy="672" r="16" fill="#FEF3C7"/>
+    <path d="M695 680h16M697 676h12M700 676c0-5 9-5 9 0" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="740" y="690" fill="#0B2545" font-size="14.5" font-weight="700" text-anchor="end">عشاء صحراوي</text>
+    <text x="740" y="710" fill="#64748B" font-size="11" text-anchor="end">أطباق محلية.</text>
+  </g>
+
+  <g>
+    <rect x="80" y="640" width="280" height="90" rx="18" fill="#FFFFFF" stroke="#E7DCCB"/>
+    <circle cx="323" cy="672" r="16" fill="#FEF3C7"/>
+    <path d="M313 681l10-12 10 12z" fill="#B45309"/>
+    <path d="M323 669v12" stroke="#F5EFE6" stroke-width="1.5"/>
+    <text x="360" y="690" fill="#0B2545" font-size="14.5" font-weight="700" text-anchor="end">إقامة هادئة</text>
+    <text x="360" y="710" fill="#64748B" font-size="11" text-anchor="end">خيام مريحة.</text>
+  </g>
+</svg>

@@ -1,0 +1,304 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Inter;
+  src: url('../scripts/assets/fonts/Inter-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../scripts/assets/fonts/Inter-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../scripts/assets/fonts/Inter-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Tajawal;
+  src: url('../scripts/assets/fonts/Tajawal-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Tajawal;
+  src: url('../scripts/assets/fonts/Tajawal-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Tajawal', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Accent scale based on the Khutwa Studio logo step color (#34799B). */
+  --color-brand-50: #f2f8fa;
+  --color-brand-100: #e3eff4;
+  --color-brand-200: #c5dee8;
+  --color-brand-300: #9bc5d6;
+  --color-brand-400: #6ba8c0;
+  --color-brand-500: #4a8eaa;
+  --color-brand-600: #34799b;
+  --color-brand-700: #2a6685;
+  --color-brand-800: #24556f;
+  --color-brand-900: #1f475c;
+  --color-brand-950: #132d3c;
+
+  /* Primary brand navy from the logo wordmark (#1B1B5E). */
+  --color-navy: #1b1b5e;
+  --color-navy-800: #2a2a73;
+  --color-navy-700: #35358a;
+  --color-lavender: #d6c4eb;
+  /* Lavender surfaces replace stark white while preserving readable contrast. */
+  --color-sand: #cdb7e1;
+  --color-sand-dark: #bea5d7;
+  --color-cream: #dcc9ea;
+  --color-surface: #e8dcf2;
+  --color-body: #3f4161;
+  --color-ink: #14143f;
+
+  --shadow-soft: 0 14px 40px -18px rgb(27 27 94 / 0.2);
+  --shadow-lift: 0 22px 55px -24px rgb(27 27 94 / 0.3);
+  --radius-card: 16px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+    line-height: 1.8;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang='ar'] .eyebrow {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-brand-100);
+    background-color: var(--color-brand-50);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-brand-800);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand-600);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(52 121 155 / 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(52 121 155 / 0.35) transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgb(52 121 155 / 0.3);
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(27 27 94 / 0.16);
+    background-color: var(--color-surface);
+    padding: 0.8rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-navy);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .field::placeholder {
+    color: rgb(63 65 97 / 0.75);
+  }
+
+  .field:hover {
+    border-color: rgb(52 121 155 / 0.36);
+  }
+
+  .field:focus {
+    border-color: var(--color-brand-600);
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(52 121 155 / 0.13);
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: #b91c1c;
+    background-color: #fffafa;
+  }
+
+  .field[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 4px rgb(185 28 28 / 0.12);
+  }
+
+  .chat-bubble {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .chat-pattern {
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgb(52 121 155 / 0.06), transparent 28%),
+      radial-gradient(circle at 85% 80%, rgb(27 27 94 / 0.045), transparent 30%);
+  }
+}
+
+@layer utilities {
+  .text-shadow-none {
+    text-shadow: none;
+  }
+
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  [dir='rtl'] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}

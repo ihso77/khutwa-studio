@@ -1,0 +1,43 @@
+# Supabase CLI configuration for Khutwa Studio.
+# Local development is optional; the project is designed for hosted Supabase.
+# Hosted Auth settings (disable sign-ups) must also be set in the dashboard.
+
+project_id = "khutwa-studio"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+
+# Admin accounts are created by scripts/create-admin.mjs with the service role.
+# There is intentionally no public registration.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+[realtime]
+enabled = true
+
+# The database trigger authenticates with x-webhook-secret, not a JWT.
+# Keep verify_jwt = false here and never remove the secret check in the function.
+[functions.telegram-notify]
+verify_jwt = false
