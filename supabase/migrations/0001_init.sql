@@ -103,8 +103,32 @@ create table if not exists public.site_visitors (
   last_seen_at  timestamptz not null default now(),
   last_page     text not null default '/',
   page_views    integer not null default 1 check (page_views > 0),
+  country_code  text,
+  constraint site_visitors_country_code_check
+    check (country_code is null or country_code ~ '^[A-Z]{2}$'),
   constraint site_visitors_page_check check (last_page in ('/', '/chat', '/privacy'))
 );
+
+alter table public.site_visitors
+  add column if not exists country_code text;
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_catalog.pg_constraint c
+    join pg_catalog.pg_class t on t.oid = c.conrelid
+    join pg_catalog.pg_namespace n on n.oid = t.relnamespace
+    where n.nspname = 'public'
+      and t.relname = 'site_visitors'
+      and c.conname = 'site_visitors_country_code_check'
+  ) then
+    alter table public.site_visitors
+      add constraint site_visitors_country_code_check
+      check (country_code is null or country_code ~ '^[A-Z]{2}$');
+  end if;
+end
+$$;
 
 create index if not exists site_visitors_last_seen_idx
   on public.site_visitors (last_seen_at desc);
@@ -123,6 +147,8 @@ comment on table public.messages is
   'Chat messages. Visitors read through token-scoped RPCs; admins may SELECT for Realtime.';
 comment on table public.site_visitors is
   'Anonymous browser sessions and aggregate page activity; readable only through an admin RPC.';
+comment on column public.site_visitors.country_code is
+  'Approximate country from the hosting platform; IP addresses are not stored.';
 comment on table private.app_config is
   'Server-side configuration (Telegram function URL and webhook secret). No API access.';
 
@@ -757,10 +783,13 @@ $$;
 revoke all on function public.admin_send_reply(uuid, text) from public, anon;
 grant execute on function public.admin_send_reply(uuid, text) to authenticated;
 
-create or replace function public.record_site_visit(
+drop function if exists public.record_site_visit(uuid, text, boolean);
+
+create or replace function public.record_site_visit_with_country(
   p_session_id uuid,
   p_path text,
-  p_page_view boolean
+  p_page_view boolean,
+  p_country_code text
 )
 returns void
 language plpgsql
@@ -768,12 +797,20 @@ security definer
 set search_path = ''
 as $$
 begin
+  if auth.role() is distinct from 'service_role' then
+    raise exception using errcode = '42501', message = 'FORBIDDEN';
+  end if;
+
   if p_session_id is null or p_path is null or p_page_view is null then
     raise exception using errcode = '22023', message = 'INVALID_VISIT';
   end if;
 
   if p_path not in ('/', '/chat', '/privacy') then
     raise exception using errcode = '22023', message = 'INVALID_VISIT_PATH';
+  end if;
+
+  if p_country_code is not null and p_country_code !~ '^[A-Z]{2}$' then
+    raise exception using errcode = '22023', message = 'INVALID_COUNTRY_CODE';
   end if;
 
   delete from public.site_visitors
@@ -784,19 +821,23 @@ begin
     first_seen_at,
     last_seen_at,
     last_page,
-    page_views
+    page_views,
+    country_code
   )
-  values (p_session_id, now(), now(), p_path, 1)
+  values (p_session_id, now(), now(), p_path, 1, p_country_code)
   on conflict (session_id) do update
   set last_seen_at = now(),
       last_page = excluded.last_page,
-      page_views = existing.page_views + case when p_page_view then 1 else 0 end
+      page_views = existing.page_views + case when p_page_view then 1 else 0 end,
+      country_code = coalesce(existing.country_code, excluded.country_code)
   where existing.last_seen_at <= now() - interval '2 seconds';
 end;
 $$;
 
-revoke all on function public.record_site_visit(uuid, text, boolean) from public;
-grant execute on function public.record_site_visit(uuid, text, boolean) to anon, authenticated;
+revoke all on function public.record_site_visit_with_country(uuid, text, boolean, text)
+  from public, anon, authenticated;
+grant execute on function public.record_site_visit_with_country(uuid, text, boolean, text)
+  to service_role;
 
 create or replace function public.admin_get_site_analytics()
 returns jsonb
@@ -828,14 +869,15 @@ begin
               'first_seen_at', visitor.first_seen_at,
               'last_seen_at', visitor.last_seen_at,
               'last_page', visitor.last_page,
-              'page_views', visitor.page_views
+              'page_views', visitor.page_views,
+              'country_code', visitor.country_code
             )
             order by visitor.last_seen_at desc
           ),
           '[]'::jsonb
         )
         from (
-          select session_id, first_seen_at, last_seen_at, last_page, page_views
+          select session_id, first_seen_at, last_seen_at, last_page, page_views, country_code
           from public.site_visitors
           where last_seen_at >= now() - interval '90 days'
           order by last_seen_at desc

@@ -3,14 +3,12 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock3,
-  Info,
   Languages,
   MessageCircle,
   Smartphone,
   Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { MouseEvent } from 'react';
 import { useLanguage } from '../lib/i18n';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Header } from '../components/Header';
@@ -36,11 +34,6 @@ export function Home() {
     },
     true,
   );
-
-  const preventPlaceholderNavigation = (event: MouseEvent<HTMLAnchorElement>) => {
-    // TODO: replace these placeholder demo links with real case-study pages.
-    event.preventDefault();
-  };
 
   return (
     <div className="min-h-screen bg-cream">
@@ -111,7 +104,7 @@ export function Home() {
                   size="lg"
                   className="w-full sm:w-auto"
                 >
-                  {copy.common.seeDemoProjects}
+                  {copy.common.seeProjects}
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
               </div>
@@ -297,7 +290,7 @@ export function Home() {
           </div>
         </section>
 
-        {/* Demo projects */}
+        {/* Selected live websites */}
         <section
           id="demo-projects"
           aria-labelledby="projects-title"
@@ -312,13 +305,6 @@ export function Home() {
                 title={copy.projects.title}
                 subtitle={copy.projects.subtitle}
               />
-              <p
-                className="mt-5 inline-flex items-start gap-2 rounded-xl border border-sand-dark bg-surface px-3.5 py-2.5 text-[11.5px] leading-5 text-body"
-                role="note"
-              >
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
-                {copy.projects.disclaimer}
-              </p>
             </Reveal>
 
             <div className="mt-9 grid gap-5 lg:grid-cols-3">
@@ -326,7 +312,10 @@ export function Home() {
                 <Reveal key={project.id} delay={Math.min(index * 70, 180)}>
                   <a
                     href={project.href}
-                    onClick={preventPlaceholderNavigation}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer"
+                    aria-label={`${copy.projects.viewLabel}: ${project.title} (${project.domain})`}
                     title={copy.projects.visitNote}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand-600/25 hover:shadow-lift"
                   >
@@ -338,10 +327,16 @@ export function Home() {
                         height={750}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                        referrerPolicy="no-referrer"
+                        className={cn(
+                          'h-full w-full transition-transform duration-500 group-hover:scale-[1.025]',
+                          project.imageFit === 'contain'
+                            ? 'bg-[#141416] object-contain p-8'
+                            : 'object-cover',
+                        )}
                       />
                       <span className="absolute start-3 top-3 rounded-full bg-navy/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white shadow-sm backdrop-blur">
-                        {copy.common.demoProject}
+                        {copy.common.liveWebsite}
                       </span>
                     </div>
 
@@ -357,7 +352,9 @@ export function Home() {
                           <ArrowUpRight className="rtl-flip h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                       </div>
-                      <p className="mt-2 text-[10px] text-body/75">{copy.projects.visitNote}</p>
+                      <p className="mt-2 text-[10px] text-body/75" dir="ltr">
+                        {project.domain}
+                      </p>
                     </div>
                   </a>
                 </Reveal>

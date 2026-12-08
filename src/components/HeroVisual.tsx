@@ -57,7 +57,7 @@ export function HeroVisual() {
                     {copy.common.chatWithUs}
                   </span>
                   <span className="flex h-6 items-center rounded-lg border border-navy/10 bg-surface px-2.5 text-[7px] font-semibold text-navy">
-                    {copy.common.seeDemoProjects}
+                    {copy.common.seeProjects}
                   </span>
                 </div>
               </div>

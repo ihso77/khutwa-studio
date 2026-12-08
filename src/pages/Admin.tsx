@@ -13,6 +13,7 @@ import {
   LockKeyhole,
   LogIn,
   LogOut,
+  MapPin,
   Phone,
   RefreshCw,
   Search,
@@ -302,6 +303,7 @@ function RecentVisitors({
   const { copy, lang } = useLanguage();
   const dashboardCopy = copy.admin.dashboard;
   const recentVisitors = analytics?.recent_visitors ?? [];
+  const countryNames = new Intl.DisplayNames([lang], { type: 'region' });
 
   return (
     <section className="thin-scrollbar flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto rounded-2xl border border-navy/10 bg-surface p-4 sm:p-5">
@@ -373,6 +375,12 @@ function RecentVisitors({
                       {t(dashboardCopy.lastSeen, {
                         date: formatDateTime(visitor.last_seen_at, lang),
                       })}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-navy">
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      {visitor.country_code
+                        ? countryNames.of(visitor.country_code) ?? visitor.country_code
+                        : dashboardCopy.countryUnknown}
                     </span>
                     <span className="font-semibold text-brand-800">
                       {visitor.last_page === '/'

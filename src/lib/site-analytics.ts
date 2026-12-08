@@ -1,5 +1,3 @@
-import { supabase } from './supabase';
-
 const sessionStorageKey = 'khutwa_site_visitor_session';
 const trackedPaths = new Set(['/', '/chat', '/privacy']);
 let lastTrackedPath = '';
@@ -26,22 +24,25 @@ function getSessionId() {
 
 export async function recordSiteVisit(path: string, pageView: boolean) {
   if (!trackedPaths.has(path)) return;
+  if (import.meta.env.DEV) return;
 
   const now = Date.now();
   if (path === lastTrackedPath && now - lastTrackedAt < 1500) return;
   lastTrackedPath = path;
   lastTrackedAt = now;
 
-  if (!supabase) throw new Error('Supabase is not configured for site analytics.');
-
-  const { error } = await supabase.rpc('record_site_visit', {
-    p_session_id: getSessionId(),
-    p_path: path,
-    p_page_view: pageView,
+  const response = await fetch('/api/record-site-visit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      sessionId: getSessionId(),
+      path,
+      pageView,
+    }),
   });
 
-  if (error) {
+  if (response.status !== 204) {
     lastTrackedPath = '';
-    throw error;
+    throw new Error(`Site analytics request failed with status ${response.status}.`);
   }
 }

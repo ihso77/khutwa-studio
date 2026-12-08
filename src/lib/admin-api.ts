@@ -25,6 +25,7 @@ export type SiteVisitorSession = {
   last_seen_at: string;
   last_page: '/' | '/chat' | '/privacy';
   page_views: number;
+  country_code: string | null;
 };
 
 export type AdminSiteAnalytics = {
