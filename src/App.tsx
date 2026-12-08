@@ -95,6 +95,7 @@ function ScrollManager() {
 export default function App() {
   return (
     <LanguageProvider>
+      <InitialLoaderDismissal />
       <BrowserRouter>
         <ScrollManager />
         <Suspense fallback={<PageLoader />}>
@@ -109,4 +110,27 @@ export default function App() {
       </BrowserRouter>
     </LanguageProvider>
   );
+}
+
+function InitialLoaderDismissal() {
+  useEffect(() => {
+    let frame = 0;
+    let cancelled = false;
+
+    void document.fonts.ready.then(() => {
+      frame = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        document.documentElement.classList.add('app-ready');
+        document.getElementById('root')?.removeAttribute('aria-busy');
+        document.getElementById('root')?.removeAttribute('aria-hidden');
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return null;
 }
