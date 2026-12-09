@@ -681,6 +681,14 @@ const en: typeof ar = {
     adminTitle: 'New message from {name}',
     adminMessage: 'You have a new message from a customer.',
   },
+  systemLogs: {
+    navTitle: 'Activity log',
+    navClearance: 'Conversions today',
+    navMessages: 'Messages today',
+    navRateLimits: 'Rate limits',
+    noData: 'No data',
+    loading: 'Loading…',
+  },
   packages: {
     eyebrow: 'Limited offer · 25% OFF',
     bannerTitle: 'Our store packages',
