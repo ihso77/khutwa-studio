@@ -681,6 +681,13 @@ const en: typeof ar = {
     adminTitle: 'New message from {name}',
     adminMessage: 'You have a new message from a customer.',
   },
+  adminShortcut: {
+    eyebrow: 'Verified admin session',
+    title: 'Admin dashboard',
+    subtitle: 'Welcome back. Manage conversations and visitors in one place.',
+    action: 'Open dashboard',
+    ariaLabel: 'Open the admin dashboard — verified admin session',
+  },
   systemLogs: {
     navTitle: 'Activity log',
     navClearance: 'Conversions today',
