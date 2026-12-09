@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  BadgePercent,
   Check,
   Clock3,
   Loader2,
@@ -24,6 +25,7 @@ import { Button } from '../components/Button';
 import { BackendSetupNotice } from '../components/BackendSetupNotice';
 import { ChatMessageList } from '../components/ChatMessageList';
 import { NotificationPrompt } from '../components/NotificationPrompt';
+import { PackagesBanner, PackagesShowcase } from '../components/PackagesShowcase';
 import { LogoImage } from '../components/Logo';
 import { useLanguage } from '../lib/i18n';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -94,6 +96,7 @@ export function Chat() {
   const [reply, setReply] = useState('');
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [packagesOpen, setPackagesOpen] = useState(false);
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
   const observedMessageIdsRef = useRef(new Set<string>());
@@ -375,6 +378,27 @@ export function Chat() {
   const isThread = Boolean(token && snapshot);
   const replyLength = reply.length;
 
+  const handleSelectPackage = (item: { name: string; price: number }) => {
+    const message = t(copy.packages.selectMessage, { name: item.name, price: item.price });
+    setPackagesOpen(false);
+
+    if (isThread) {
+      setReply(message);
+      setSendError(null);
+      window.setTimeout(() => composerRef.current?.focus(), 140);
+      return;
+    }
+
+    setForm((current) => ({ ...current, message }));
+    setFieldErrors((current) => ({ ...current, message: undefined }));
+    setSubmitError(null);
+    window.setTimeout(() => {
+      const field = document.getElementById('chat-message');
+      field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      field?.focus();
+    }, 140);
+  };
+
   return (
     <div
       className={cn(
@@ -435,6 +459,26 @@ export function Chat() {
                 <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
                 <p>{copy.chat.thread.replyNote}</p>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setPackagesOpen(true)}
+                className="group relative flex w-full shrink-0 items-center justify-between gap-3 overflow-hidden border-b border-amber-200/60 bg-gradient-to-r from-amber-100 via-surface to-amber-100 px-4 py-2 text-start sm:px-5"
+              >
+                <span
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                  aria-hidden="true"
+                />
+                <span className="relative inline-flex min-w-0 items-center gap-2 text-[10.5px] font-bold leading-5 text-amber-950">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-300 text-amber-950 shadow-sm">
+                    <BadgePercent className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="truncate">{copy.packages.threadBanner}</span>
+                </span>
+                <span className="relative inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-950 px-2.5 py-1 text-[9px] font-extrabold text-amber-100 shadow-sm transition-transform group-hover:scale-105">
+                  {copy.packages.button}
+                </span>
+              </button>
 
               <NotificationPrompt />
 
@@ -530,6 +574,10 @@ export function Chat() {
                   {copy.chat.errors.notFound}
                 </div>
               ) : null}
+
+              <div className="mx-auto mb-6 w-full max-w-5xl">
+                <PackagesBanner onOpen={() => setPackagesOpen(true)} />
+              </div>
 
               <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
                 <div className="order-1 lg:col-start-1 lg:row-start-1">
@@ -701,6 +749,12 @@ export function Chat() {
       </main>
 
       {!isThread ? <SlimFooter /> : null}
+
+      <PackagesShowcase
+        open={packagesOpen}
+        onClose={() => setPackagesOpen(false)}
+        onSelect={handleSelectPackage}
+      />
     </div>
   );
 }
