@@ -19,6 +19,7 @@ import { Reveal } from '../components/Reveal';
 import { ButtonLink } from '../components/Button';
 import { AudienceIcon, ServiceIcon, WhyIcon } from '../components/ContentIcons';
 import { FAQAccordion } from '../components/FAQAccordion';
+import { PackagesSection } from '../components/PackagesSection';
 import { cn } from '../lib/cn';
 
 const trustIcons = [Smartphone, Languages, Clock3];
@@ -289,6 +290,9 @@ export function Home() {
             </Reveal>
           </div>
         </section>
+
+        {/* Packages */}
+        <PackagesSection />
 
         {/* Selected live websites */}
         <section

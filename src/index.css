@@ -410,14 +410,6 @@
     animation: pk-particle-rise linear infinite;
   }
 
-  .pk-overlay {
-    animation: pk-fade-in 240ms ease both;
-  }
-
-  .pk-panel {
-    animation: pk-panel-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
   @keyframes pk-aurora {
     from {
       transform: translate3d(-3%, -2%, 0) scale(1);
@@ -497,30 +489,6 @@
     100% {
       transform: translateY(-72vh) scale(1.15);
       opacity: 0;
-    }
-  }
-
-  @keyframes pk-fade-in {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes pk-panel-in {
-    from {
-      opacity: 0;
-      transform: translateY(34px) scale(0.96);
-      filter: blur(10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
     }
   }
 }

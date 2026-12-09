@@ -11,6 +11,7 @@ const navItems = [
   { key: 'home', hash: '' },
   { key: 'services', hash: '#services' },
   { key: 'process', hash: '#process' },
+  { key: 'packages', hash: '#packages' },
   { key: 'projects', hash: '#demo-projects' },
   { key: 'faq', hash: '#faq' },
   { key: 'contact', hash: '#contact' },
