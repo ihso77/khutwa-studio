@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../lib/i18n';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Header } from '../components/Header';
+import { AdminShortcut } from '../components/AdminShortcut';
 import { Footer } from '../components/Footer';
 import { HeroVisual } from '../components/HeroVisual';
 import { SectionHeading } from '../components/SectionHeading';
@@ -45,6 +46,7 @@ export function Home() {
         {copy.common.skipToContent}
       </a>
       <Header />
+      <AdminShortcut />
 
       <main id="main">
         {/* Hero */}

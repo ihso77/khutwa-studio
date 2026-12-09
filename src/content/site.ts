@@ -33,6 +33,13 @@ const ar = {
     switchToArabic: 'التبديل إلى العربية',
     languageLabel: 'اللغة',
   },
+  adminShortcut: {
+    eyebrow: 'جلسة إدارة موثّقة',
+    title: 'لوحة الإدارة',
+    subtitle: 'مرحبًا بعودتك. تابع المحادثات والزوار من مكان واحد.',
+    action: 'دخول اللوحة',
+    ariaLabel: 'فتح لوحة الإدارة — جلسة المسؤول موثّقة',
+  },
   notifications: {
     title: 'فعّل إشعارات المحادثة.',
     description: 'سيصلك تنبيه عند وصول رد جديد إذا كان الموقع في الخلفية.',
@@ -654,6 +661,13 @@ const en: typeof ar = {
     switchToEnglish: 'Switch to English',
     switchToArabic: 'Switch to Arabic',
     languageLabel: 'Language',
+  },
+  adminShortcut: {
+    eyebrow: 'Verified admin session',
+    title: 'Admin dashboard',
+    subtitle: 'Welcome back. Manage conversations and visitors in one place.',
+    action: 'Open dashboard',
+    ariaLabel: 'Open the admin dashboard — verified admin session',
   },
   notifications: {
     title: 'Enable chat notifications.',

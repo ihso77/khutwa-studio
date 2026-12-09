@@ -490,6 +490,92 @@
       opacity: 0;
     }
   }
+
+  /* Verified admin shortcut: lavender prestige strip on the homepage. */
+  .adm-shortcut {
+    isolation: isolate;
+    animation: adm-shortcut-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .adm-shortcut::before {
+    content: '';
+    position: absolute;
+    inset: -120% -20%;
+    pointer-events: none;
+    background:
+      radial-gradient(42% 55% at 18% 42%, rgb(214 196 235 / 0.5), transparent 65%),
+      radial-gradient(36% 48% at 82% 30%, rgb(169 127 214 / 0.45), transparent 62%),
+      radial-gradient(30% 42% at 58% 120%, rgb(242 210 124 / 0.18), transparent 70%);
+    animation: adm-aurora 9s ease-in-out infinite alternate;
+  }
+
+  .adm-shortcut::after {
+    content: '';
+    position: absolute;
+    inset-block: -20%;
+    inset-inline-start: -35%;
+    width: 22%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transform: skewX(-20deg);
+    animation: adm-shine 5.2s ease-in-out infinite;
+  }
+
+  .adm-shortcut-ring {
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    border: 1px solid rgb(242 210 124 / 0.7);
+    animation: adm-ring 3s ease-out infinite;
+  }
+
+  @keyframes adm-shortcut-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.985);
+      filter: blur(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes adm-aurora {
+    from {
+      transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+
+    to {
+      transform: translate3d(2%, 2%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes adm-shine {
+    0%,
+    55% {
+      transform: translateX(-250%) skewX(-20deg);
+    }
+
+    100% {
+      transform: translateX(700%) skewX(-20deg);
+    }
+  }
+
+  @keyframes adm-ring {
+    0% {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
 }
 
 @layer utilities {
