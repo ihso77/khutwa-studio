@@ -40,6 +40,7 @@ import { Logo } from '../components/Logo';
 import { BackendSetupNotice } from '../components/BackendSetupNotice';
 import { ChatMessageList } from '../components/ChatMessageList';
 import { NotificationPrompt } from '../components/NotificationPrompt';
+import { SystemLogs } from '../components/SystemLogs';
 import { useLanguage } from '../lib/i18n';
 import { usePageMeta } from '../lib/usePageMeta';
 import { t } from '../content/site';
@@ -70,7 +71,7 @@ import { submitChatOnDesktopEnter } from '../lib/chat-input';
 import { MESSAGE_MAX_LENGTH } from '../lib/validation';
 
 const statuses: ConversationStatus[] = ['new', 'contacted', 'won', 'lost'];
-type AdminSection = 'overview' | 'conversations' | 'visitors';
+type AdminSection = 'overview' | 'conversations' | 'visitors' | 'system-logs';
 type AdminStats = {
   total: number;
   unread: number;
@@ -1055,6 +1056,7 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
     { id: 'overview', label: copy.admin.dashboard.navOverview, icon: LayoutDashboard },
     { id: 'conversations', label: copy.admin.dashboard.navConversations, icon: MessageSquare },
     { id: 'visitors', label: copy.admin.dashboard.navVisitors, icon: Users },
+    { id: 'system-logs', label: copy.admin.dashboard.navSystemLogs, icon: AlertCircle },
   ] as const;
 
   return (
@@ -1161,6 +1163,13 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
         ) : activeSection === 'visitors' ? (
           <RecentVisitors
             analytics={siteAnalytics}
+            analyticsState={analyticsState}
+          />
+        ) : activeSection === 'system-logs' ? (
+          <SystemLogs
+            conversations={conversations}
+            counts={counts}
+            siteAnalytics={siteAnalytics}
             analyticsState={analyticsState}
           />
         ) : (
