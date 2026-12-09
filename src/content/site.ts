@@ -40,7 +40,9 @@ const ar = {
     denied: 'الإشعارات محظورة. اسمح بها من إعدادات الموقع في المتصفح.',
     unsupported: 'هذا المتصفح لا يدعم إشعارات الويب.',
     error: 'تعذّر تفعيل الإشعارات. حاول مرة أخرى من هذا المتصفح.',
+    visitorTitle: 'رد جديد من خطوة ستوديو',
     visitorMessage: 'وصلك رد جديد في محادثتك مع خطوة ستوديو.',
+    adminTitle: 'رسالة جديدة من {name}',
     adminMessage: 'وصلتك رسالة جديدة من أحد العملاء.',
   },
   nav: {
@@ -587,7 +589,9 @@ const en: typeof ar = {
     denied: 'Notifications are blocked. Allow them in this site’s browser settings.',
     unsupported: 'This browser does not support web notifications.',
     error: 'Could not enable notifications. Please try again in this browser.',
+    visitorTitle: 'New reply from Khutwa Studio',
     visitorMessage: 'You have a new reply in your Khutwa Studio conversation.',
+    adminTitle: 'New message from {name}',
     adminMessage: 'You have a new message from a customer.',
   },
   nav: {

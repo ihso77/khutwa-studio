@@ -171,14 +171,16 @@ export function Chat() {
       if (message.sender !== 'admin') return;
       void showIncomingChatNotification({
         id: message.id,
-        title: copy.notifications.title,
-        body: copy.notifications.visitorMessage,
+        title: copy.notifications.visitorTitle,
+        body: message.body,
         url: '/chat',
+        lang,
+        dir: lang === 'ar' ? 'rtl' : 'ltr',
       }).catch((error: unknown) => {
         console.error('Could not show the visitor chat notification.', error);
       });
     },
-    [copy.notifications.title, copy.notifications.visitorMessage],
+    [copy.notifications.visitorTitle, lang],
   );
 
   const handleIncomingMessage = useCallback(

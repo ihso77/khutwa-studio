@@ -638,6 +638,7 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
   const messagesRef = useRef<HTMLDivElement | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
   const selectedIdRef = useRef<string | null>(null);
+  const conversationsRef = useRef<AdminConversation[]>([]);
   const requestSequenceRef = useRef(0);
   const feedbackTimerRef = useRef<number | undefined>(undefined);
   const reloadTimerRef = useRef<number | undefined>(undefined);
@@ -694,6 +695,10 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
   useEffect(() => {
     selectedIdRef.current = selectedId;
   }, [selectedId]);
+
+  useEffect(() => {
+    conversationsRef.current = conversations;
+  }, [conversations]);
 
   useEffect(() => {
     return () => {
@@ -780,12 +785,36 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
       if (!conversationIdForMessage) return;
 
       if (message.sender === 'visitor') {
-        void showIncomingChatNotification({
-          id: message.id,
-          title: copy.notifications.title,
-          body: copy.notifications.adminMessage,
-          url: '/admin',
-        }).catch((error: unknown) => {
+        const showNotification = async () => {
+          let visitorName = conversationsRef.current
+            .find((conversation) => conversation.id === conversationIdForMessage)
+            ?.visitor_name.trim();
+
+          // The first message of a brand-new conversation may arrive before the
+          // conversation summary. Fetch the latest list so the name is shown.
+          if (!visitorName) {
+            try {
+              const latest = await loadAdminConversations();
+              visitorName = latest
+                .find((conversation) => conversation.id === conversationIdForMessage)
+                ?.visitor_name.trim();
+            } catch {
+              // Keep the generic title if the name cannot be loaded.
+            }
+          }
+
+          await showIncomingChatNotification({
+            id: message.id,
+            title: visitorName
+              ? t(copy.notifications.adminTitle, { name: visitorName })
+              : copy.notifications.adminMessage,
+            body: message.body,
+            url: '/admin',
+            lang,
+            dir: lang === 'ar' ? 'rtl' : 'ltr',
+          });
+        };
+        void showNotification().catch((error: unknown) => {
           console.error('Could not show the admin chat notification.', error);
         });
       }
@@ -840,7 +869,8 @@ function AdminDashboard({ user, onSignOut }: { user: User; onSignOut: () => void
     },
     [
       copy.notifications.adminMessage,
-      copy.notifications.title,
+      copy.notifications.adminTitle,
+      lang,
       loadSiteAnalytics,
       loadSummaries,
       onSignOut,
