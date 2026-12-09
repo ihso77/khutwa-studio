@@ -47,7 +47,7 @@ const ar = {
   },
   packages: {
     eyebrow: 'عرض محدود · خصم 25%',
-    bannerTitle: 'باقات أسطورية',
+    bannerTitle: 'باقات متجرنا',
     bannerTitleAccent: 'تبدأ من 90 ر.ع.',
     bannerSubtitle:
       'ثلاث باقات واضحة، صفحات غير محدودة، وتصميم يخطف الأنظار. اختر باقتك وابدأ اليوم.',
@@ -101,10 +101,10 @@ const ar = {
       {
         id: 'dominance',
         name: 'الهيمنة',
-        tagline: 'تجربة رقمية أسطورية بكل التفاصيل.',
+        tagline: 'تجربة رقمية متكاملة بكل التفاصيل.',
         price: 300,
         originalPrice: 400,
-        badge: 'أسطورية',
+        badge: 'متكاملة',
         features: [
           'كل مزايا باقة النمو',
           'تصميم وحركات وموشن مخصصة',
@@ -669,7 +669,7 @@ const en: typeof ar = {
   },
   packages: {
     eyebrow: 'Limited offer · 25% OFF',
-    bannerTitle: 'Legendary packages',
+    bannerTitle: 'Our store packages',
     bannerTitleAccent: 'starting from OMR 90.',
     bannerSubtitle:
       'Three clear packages, unlimited pages, and a design that turns heads. Pick yours and start today.',
@@ -724,10 +724,10 @@ const en: typeof ar = {
       {
         id: 'dominance',
         name: 'Dominance',
-        tagline: 'A legendary digital experience in every detail.',
+        tagline: 'A complete digital experience in every detail.',
         price: 300,
         originalPrice: 400,
-        badge: 'Legendary',
+        badge: 'Complete',
         features: [
           'Everything in Growth',
           'Custom design, motion, and animations',
