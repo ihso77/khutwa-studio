@@ -398,8 +398,8 @@ const ar = {
         title: 'ما يُحفظ في متصفحك',
         paragraphs: [
           'نحفظ اختيار اللغة في متصفحك ليبقى الموقع باللغة التي تفضلها. كما نحفظ رمزًا خاصًا للمحادثة حتى تتمكن من العودة إلى نفس المحادثة لاحقًا.',
-          'لإحصاء الاستخدام، ينشئ الموقع معرّفًا عشوائيًا فريدًا لكل جلسة تبويب، ويسجل أوقات الزيارة والمسارات العامة ومشاهداتها والدولة التقريبية المستنتجة من عنوان اتصال الشبكة. نخزّن رمز الدولة فقط دون عنوان IP أو اسمك أو رقم هاتفك، وتُحذف الجلسات بعد ٩٠ يومًا من آخر نشاط.',
-          'صور معاينة المواقع المختارة تُحمّل من نطاقات تلك المواقع؛ وقد تتلقى الجهات التي تستضيفها بيانات الاتصال التقنية المعتادة عند طلب الصورة، مثل عنوان IP.',
+          'لإحصاء الاستخدام، ينشئ الموقع معرّفًا عشوائيًا فريدًا لكل جلسة تبويب، ويسجل أوقات الزيارة والمسارات العامة ومشاهداتها والدولة التقريبية المستنتجة من عنوان اتصال الشبكة. نخزّن رمز الدولة فقط دون عنوان IP أو اسمك أو رقم هاتفك، وتُحذف الجلسات بعد ٩٠ يومًا من آخر نشاط. ولحماية الموقع من الإساءة والرسائل الآلية، قد نحتفظ مؤقتًا ببصمة رقمية غير قابلة للعكس لعنوان الاتصال لمدة لا تتجاوز يومين، ثم تُحذف تلقائيًا.',
+          'صور معاينة المواقع المختارة محفوظة على خوادم هذا الموقع، ولا تُطلب من نطاقات خارجية عند التصفح.',
           'يبقى اختيار اللغة ورمز المحادثة في متصفحك ويمكن حذفهما من إعدادات الموقع. يُحذف معرّف الزيارة من الجلسة عند إغلاق علامة التبويب، بينما تُحذف بيانات الزيارات المحفوظة بعد ٩٠ يومًا من آخر نشاط.',
         ],
       },
@@ -1018,8 +1018,8 @@ const en: typeof ar = {
         title: 'What is stored in your browser',
         paragraphs: [
           'We save your language choice so the website can stay in your preferred language. We also save a private chat token so you can return to the same conversation later.',
-          'For usage analytics, the website creates a unique random ID for each tab session and records visit times, public pages and their view counts, plus an approximate country inferred from the network connection address. We store the country code only, not the IP address, your name or phone number; sessions are deleted 90 days after their last activity.',
-          'Preview images for selected websites are loaded from those websites’ domains; their image hosts may receive standard technical connection data, such as your IP address, when an image is requested.',
+          'For usage analytics, the website creates a unique random ID for each tab session and records visit times, public pages and their view counts, plus an approximate country inferred from the network connection address. We store the country code only, not the IP address, your name or phone number; sessions are deleted 90 days after their last activity. To protect the website from abuse and automated messages, we may temporarily keep a one-way hash of the connection address for no more than two days, after which it is deleted automatically.',
+          'Preview images for selected websites are stored on this website’s servers and are not requested from external domains while you browse.',
           'Vercel determines the approximate country from the request IP address. The website stores only the country code and does not store the IP address in visitor analytics.',
           'Your language choice and chat token stay in your browser and can be removed by clearing site data. The visit ID is cleared when the tab session ends, while stored visit records are deleted 90 days after their last activity.',
         ],

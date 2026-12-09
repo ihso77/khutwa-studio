@@ -126,10 +126,10 @@ begin
   -- Serialize count + insert so parallel calls cannot race past the limit.
   perform pg_advisory_xact_lock(hashtextextended(p_bucket, 0));
 
-  if random() < 0.02 then
-    delete from private.rate_limit_events
-    where created_at < now() - interval '2 days';
-  end if;
+  -- Expired rate-limit events are removed on every call so the two-day
+  -- retention promised in the privacy policy is enforced, not probabilistic.
+  delete from private.rate_limit_events
+  where created_at < now() - interval '2 days';
 
   select count(*)::integer
   into v_count
