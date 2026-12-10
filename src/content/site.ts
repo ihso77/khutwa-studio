@@ -76,7 +76,7 @@ const ar = {
         id: 'launch',
         name: 'الانطلاقة',
         tagline: 'موقع تعريفي أنيق يفتح لك باب العملاء.',
-        price: 90,
+        price: 70,
         originalPrice: 120,
         badge: '',
         features: [
@@ -92,7 +92,7 @@ const ar = {
         id: 'growth',
         name: 'النمو',
         tagline: 'موقع احترافي كامل يحوّل الزوار إلى عملاء.',
-        price: 180,
+        price: 140,
         originalPrice: 240,
         badge: 'الأكثر طلبًا',
         features: [
@@ -109,7 +109,7 @@ const ar = {
         id: 'dominance',
         name: 'الهيمنة',
         tagline: 'تجربة رقمية متكاملة بكل التفاصيل.',
-        price: 300,
+        price: 220,
         originalPrice: 400,
         badge: 'متكاملة',
         features: [
@@ -707,7 +707,7 @@ const en: typeof ar = {
         id: 'launch',
         name: 'Launch',
         tagline: 'A polished intro website that opens the door to new customers.',
-        price: 90,
+        price: 70,
         originalPrice: 120,
         badge: '',
         features: [
@@ -723,7 +723,7 @@ const en: typeof ar = {
         id: 'growth',
         name: 'Growth',
         tagline: 'A complete professional website that turns visitors into customers.',
-        price: 180,
+        price: 140,
         originalPrice: 240,
         badge: 'Most popular',
         features: [
@@ -740,7 +740,7 @@ const en: typeof ar = {
         id: 'dominance',
         name: 'Dominance',
         tagline: 'A complete digital experience in every detail.',
-        price: 300,
+        price: 220,
         originalPrice: 400,
         badge: 'Complete',
         features: [
